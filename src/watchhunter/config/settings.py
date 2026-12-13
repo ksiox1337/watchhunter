@@ -112,8 +112,8 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     # Optional: any OpenAI-compatible endpoint (proxy, Azure-compatible gateway, …).
     openai_base_url: str = ""
-    openai_model: str = "gpt-5-mini"
-    openai_triage_model: str = "gpt-5-nano"
+    openai_model: str = "gpt-6.1-terra"
+    openai_triage_model: str = "gpt-6-luna"
     # Cheap vision pass before the full evaluation; empty = always full eval.
     openai_screen_model: str = ""  # e.g. gpt-5-nano; off: it dropped 10 of 16 good finds in a test
     # Listings the screen scores below MIN_SCORE - margin never get the full eval.
@@ -122,14 +122,14 @@ class Settings(BaseSettings):
     two_step_eval: bool = True
     # Before writing a find's card, search the web for sold prices (~$0.01/search).
     web_check_finds: bool = True
-    # gpt-5 family only: "minimal" | "low" | "medium" | "high". Minimal = fastest, cheapest.
-    openai_reasoning_effort: str = "minimal"
+    # "none" | "low" | "medium" | "high". None = fastest, cheapest; "low" was no better on rated watches.
+    openai_reasoning_effort: str = "none"
     # "low" = fixed ~85 tokens/image; "high"/"auto" tile the image (more tokens, finer detail).
     openai_image_detail: str = "low"
     openai_rate_limit_rpm: int = 300
     openai_triage_rate_limit_rpm: int = 300
     # ─── Triage provider ───────────────────────────────────────────────────
-    #   openai — batched gpt-5-nano JSON verdicts
+    #   openai — batched gpt-6-luna JSON verdicts
     #   jev    — TypeSafe Jev decision model (noul probability per listing);
     #            falls back to OpenAI triage on any Jev error.
     triage_provider: str = "openai"

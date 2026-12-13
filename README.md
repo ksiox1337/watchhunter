@@ -40,7 +40,7 @@ flowchart LR
    already rejected, ended, stale Buy It Now listings.
 3. **Triage (text).** Jev (TypeSafe) scores titles in batches
    against the buying criteria; OpenAI nano is the fallback.
-4. **Verdict (vision).** `gpt-5-mini` with a strict JSON schema: brand, model,
+4. **Verdict (vision).** `gpt-6.1-terra` with a strict JSON schema: brand, model,
    era, rarity, value range, fake risk, recommendation. The prompt checks the
    claimed model against what the photos show (case material, bracelet,
    printed words), knows the current-production Casio line-up, and skips

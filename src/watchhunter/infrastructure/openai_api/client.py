@@ -1,12 +1,12 @@
 """OpenAI Chat Completions client: strict JSON output, budget-aware, async.
 
 Works with any OpenAI-compatible endpoint (set OPENAI_BASE_URL), but the
-defaults target api.openai.com with the gpt-5 nano/mini family.
+defaults target api.openai.com with the gpt-6 family.
 
 Cost levers handled here:
   • Static text first (system prompt), variable text last — OpenAI caches a
     repeated prefix of >= 1024 tokens automatically and bills it at ~10%.
-  • reasoning_effort (gpt-5 family): "minimal" skips most hidden reasoning
+  • reasoning_effort: "none" skips hidden reasoning
     tokens, which are billed as output and add seconds per call.
   • Real usage incl. cached tokens is recorded for the BudgetGuard.
 """
@@ -37,7 +37,7 @@ class OpenAIClient:
         api_key: str,
         model: str,
         base_url: str | None = None,
-        reasoning_effort: str | None = "minimal",
+        reasoning_effort: str | None = "none",
         budget: BudgetGuard | None = None,
         timeout_s: float = 90.0,
     ) -> None:
@@ -147,7 +147,7 @@ class OpenAIClient:
 
 def _supports_reasoning_effort(model: str) -> bool:
     m = model.lower()
-    return m.startswith(("gpt-5", "o1", "o3", "o4")) and "chat" not in m
+    return m.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4")) and "chat" not in m
 
 
 class WebSearcher:

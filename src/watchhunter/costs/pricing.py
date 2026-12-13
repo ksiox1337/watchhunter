@@ -24,6 +24,9 @@ def _row(inp: str, out: str, cached: str | None = None) -> dict[str, Decimal]:
 
 PRICING: dict[str, dict[str, Decimal]] = {
     # OpenAI (current)
+    "gpt-6.1-terra": _row("1.00", "5.00", "0.05"),
+    "gpt-6-luna": _row("0.10", "0.50", "0.01"),
+    # Shut down by OpenAI on 2026-12-11; kept for old usage rows
     "gpt-5-nano": _row("0.05", "0.40", "0.005"),
     "gpt-5-mini": _row("0.25", "2.00", "0.025"),
     "gpt-5": _row("1.25", "10.00", "0.125"),
